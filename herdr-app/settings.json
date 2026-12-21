@@ -1,0 +1,12 @@
+{
+  "zoom": 1,
+  "sounds": {
+    "enabled": true
+  },
+  "minimum_contrast": 1,
+  "appearance": "light",
+  "theme": "solarized-light",
+  "ui_font": "JetBrainsMono Nerd Font",
+  "font": "JetBrainsMono Nerd Font",
+  "telemetry": false
+}

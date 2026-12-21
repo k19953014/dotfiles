@@ -1,45 +1,36 @@
 # dotfiles
 
-Ghostty + herdr 的終端機設定，加上一個切換深色／淺色的 `term-theme` 指令。
+macOS 的 Ghostty、Herdr App 與 Codex 設定。
 
 ## 新電腦安裝
+
+先安裝並開啟一次 [Herdr App](https://github.com/herdrdev/herdr-app)，再完全退出 App，避免它在關閉時覆寫版面選擇。
 
 ```sh
 git clone https://github.com/k19953014/dotfiles ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-`install.sh` 會：
+安裝腳本會透過 Homebrew 安裝 gh、Python 3.13、Ghostty 和 JetBrains Mono Nerd Font，將 `~/.config/ghostty`、`~/.local/bin/term-theme` 連到 repo，並套用 Herdr App 與 Codex 設定。原有檔案會先備份。若已經 clone，請先確認本機修改已保存再更新。
 
-1. 用 Homebrew 安裝 herdr、gh、Ghostty 和 JetBrains Mono Nerd Font。
-2. 把設定連到這個 repo（原本的檔案會改名成 `*.backup-時間`）：
-   - `~/.config/ghostty` → `ghostty/`
-   - `~/.config/herdr/config.toml` → `herdr/config.toml`
-   - `~/.local/bin/term-theme` → `bin/term-theme`
-3. 安裝 herdr 外掛：zoetrope、space-groups，並把 space-groups 的分組設定
-   `~/.config/herdr/plugins/config/yojahny55.space-groups/groups.json` 連到 `herdr/space-groups/groups.json`。
-4. 套用深色配色。
+## Herdr App
 
-因為是連結，改設定就是改這個 repo 裡的檔案，改完記得 commit。
+只套用 App 設定可執行 `python3 ~/dotfiles/herdr-app/install.py`。安裝程式會複製設定到 `~/.config/herdr-app`，再重新開啟 App 即可。日後在 App 內修改的設定不會自動回寫 repo。
 
-## 切換配色
+- 使用 Solarized Light、JetBrainsMono Nerd Font，以及 `main-copy` 版面。
+- 保留本機快捷鍵配置，包括 ⌘⇧B 切換側欄面板、⌘⇧N 開啟 Scratchpad。
+- 同步四個模組的執行檔案。來源與授權見 [NOTICE](herdr-app/NOTICE)。
+- `shared.json` 只合併 `layout` 和 `workspace.panels`。不收錄工作區、分頁、筆記、待辦內容或視窗狀態。快捷鍵檔會整份套用。既有設定檔和同名模組檔案如有差異，會先備份至 `~/.config/herdr-app/backups/dotfiles-時間/`。
+
+## Ghostty 配色
 
 ```sh
-term-theme dark    # Tokyo Night Night
-term-theme light   # Solarized Light
-term-theme list    # 列出所有組合，* 是目前用的
+term-theme dark    # TokyoNight Night
+term-theme light   # iTerm2 Solarized Light
+term-theme list    # * 表示目前使用的配色
 ```
 
-一次切換 Ghostty 和 herdr，不用重開。配色組合寫在 `bin/term-theme` 最上面的 `PROFILES`，要加新組合就照格式多加一組。
-
-`term-theme` 會覆蓋 `ghostty/term-theme.ghostty`，以及 herdr 設定裡的 `[theme]`、`[theme.custom]` 和左側 agent 列的 `fg` 顏色。這些部分請改 `PROFILES`，不要直接改設定檔。
-
-Claude Code 的主題不在範圍內，切換後用 `/theme` 自己調。
-
-## 注意
-
-- `herdr/config.toml` 裡 tab bar 的用量指令寫的是絕對路徑（`/opt/homebrew/opt/python@3.13/...`、`/Users/xpizta/...`）。新電腦的使用者名稱或 Python 版本不同時要改。
-- 如果之後發現 `groups.json` 變回一般檔案（不是連結），代表外掛存檔時把連結換掉了，把它搬回 repo 再重跑 `install.sh` 即可。
+首次安裝預設深色。指令只更新 Ghostty 的 `term-theme.ghostty`，Herdr App 配色請在 App 內調整。
 
 ## Codex 壓縮設定與續做規則
 

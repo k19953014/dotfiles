@@ -1,0 +1,7 @@
+{
+  "layout": "main-copy",
+  "workspace.panels": [
+    "files",
+    "changes"
+  ]
+}

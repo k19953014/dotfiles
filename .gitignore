@@ -6,3 +6,13 @@ ghostty/term-theme.ghostty
 *.bak-*
 *.backup-*
 __pycache__/
+
+# 舊版終端機設定僅留在本機
+/herdr/
+/herdr-app/data/
+/herdr-app/todos/
+/herdr-app/backups/
+/herdr-app/view.json
+/herdr-app/*.sock
+/herdr-app/mods/**/gpui-kit.d.ts
+/herdr-app/mods/**/jsconfig.json
