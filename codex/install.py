@@ -49,8 +49,8 @@ if tomllib.loads(new_config) != expected:
 agents_path = args.codex_home / "AGENTS.md"
 old_agents = agents_path.read_text() if agents_path.exists() else ""
 rules = (source / "AGENTS.md").read_text().strip()
-heading = rules.splitlines()[0]
-pattern = re.compile(r"(?ms)^" + re.escape(heading) + r"\n.*?(?=^## |\Z)")
+heading = rules.splitlines()[0].removesuffix("（適用所有工作區）")
+pattern = re.compile(r"(?ms)^" + re.escape(heading) + r"(?:（適用所有工作區）)?\n.*?(?=^## |\Z)")
 if pattern.search(old_agents):
     new_agents = pattern.sub(lambda _: rules + "\n\n", old_agents, count=1).rstrip() + "\n"
 else:
